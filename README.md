@@ -52,21 +52,13 @@ OS name: "linux", version: "6.18.54.1-microsoft-standard-wsl2", arch: "amd64", f
 ```text
 Generated 63 mutations Killed 17 (27%)
 Mutations with no coverage 0. Test strength 27%
+```
 
+Line Coverage 100% боловч Mutation Coverage 27% байна.
+Сул assertion-ууд 46 мутантыг илрүүлж чадаагүй.
+Өндөр хамралт нь тестийн чанарыг дангаараа батлахгүй.
 
-
-
-
-
-
-
-
-
-
-
-
-q
-eof
+Нотолгоо: [PIT Starter](results/pit-start.txt)
 
 ## 3. Хэсэг A — Амьд мутантуудын ангилал
 
@@ -105,8 +97,7 @@ eof
 
 Нийт 46 амьд мутантыг ангилав. Ижил мөрөнд
 ижил төрлийн мутациудыг тоогоор нэгтгэсэн.
-Switch default мутантыг B2 хэмжилтийн дараа
-дахин шинжилж эцсийн ангиллыг тогтооно.
+Анхны 46 амьд мутант бүгд B1, B2 шатанд устсан.
 
 
 ## 4. Хэсэг B1 — Assertion сайжруулалт
@@ -132,3 +123,80 @@ equivalent биш, тестийн assertion сул байсантай холбо
 
 Нотолгоо: [PIT B1](results/pit-B1.txt)
 
+## 5. Хэсэг B2 — Зааг утгын тестүүд
+
+- LetterGrade: 90/89.99, 80/79.99, 70/69.99, 60/59.99, 0, 100.
+- GPA: A, B, C, D, F болон холимог дүн.
+- Scholarship: GPA 3.8, 3.4, 3.0, 0, 4.
+- Credits: 15, 14, 12, 11, 0.
+- Буруу оролт болон сахилгын зөрчил.
+
+| Хэмжилт | Generated | Killed | Survived | Mutation Coverage | Test Strength |
+|---|---:|---:|---:|---:|---:|
+| Starter | 63 | 17 | 46 | 27% | 27% |
+| B1 | 63 | 45 | 18 | 71% | 71% |
+| B2 | 63 | 63 | 0 | 100% | 100% |
+
+B1 шатанд 28, B2 шатанд 18 нэмэлт мутант устсан.
+Бүх 63 мутант устсан тул анхны амьд мутантууд equivalent биш байсан.
+
+![PIT final](results/pit-B2.png)
+
+- [Starter](results/pit-start.txt)
+- [B1](results/pit-B1.txt)
+- [B2](results/pit-B2.txt)
+
+## 6. Хэсэг C — Гар мутаци
+
+52-р мөрийн gpa >= 3.8 нөхцөлийг gpa > 3.8 болгож өөрчилсөн.
+
+| Үзүүлэлт | Үр дүн |
+|---|---|
+| Tests run | 29 |
+| Failures | 1 |
+| Errors | 0 |
+| Exit code | 1 |
+| Build | FAILURE |
+| Expected | 100 |
+| Actual | 70 |
+| Унасан тест | scholarship_exact38And15_returns100 |
+| Тестийн мөр | 153 |
+
+```text
+ScholarshipCalculatorTest.scholarship_exact38And15_returns100:153 expected: <100> but was: <70>
+```
+
+GPA яг 3.8 үед мутант 100 биш 70 буцаасан тул тест унасан.
+git restore src/main командаар үндсэн кодыг сэргээсэн.
+Сэргээсний дараа 29 тест бүгд амжилттай ажилласан.
+
+- [Manual mutant](results/mvn-test-manual-mutant.txt)
+- [Final tests](results/mvn-test-final.txt)
+
+### Equivalent мутант
+
+Анхны код:
+
+```java
+if (hasViolation) return 0;
+```
+
+Equivalent хувилбар:
+
+```java
+if (hasViolation == true) return 0;
+```
+
+Primitive boolean төрлийн хувьд хоёр нөхцөл ижил утгатай.
+Функцийн зан төлөв өөрчлөгдөхгүй тул функциональ тест ялгааг илрүүлэхгүй.
+
+## 7. Дүгнэлт
+
+Line Coverage нь ажилласан кодын мөрийн хамралтыг хэмждэг.
+Mutation Coverage нь тестийн алдаа илрүүлэх чадварыг хэмждэг.
+Анхны тест 100 хувийн мөрийн хамралттай боловч mutation score 27 хувь байсан.
+Assertion сайжруулснаар mutation score 71 хувь болсон.
+Зааг тест нэмснээр mutation coverage 100 хувьд хүрсэн.
+Гар мутацийн туршилтаар тест логикийн алдааг илрүүлсэн.
+AI-гаар бичүүлсэн тест сул assertion болон дутуу зааг шалгалттай байж болох тул PIT-ээр шалгах шаардлагатай.
+Mutation Coverage 100 хувь байх нь бүх боломжит алдааг илрүүлсэн гэсэн баталгаа биш.
