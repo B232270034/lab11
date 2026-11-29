@@ -86,7 +86,7 @@ eof
 | 26 | replaced return value with empty string | 1 | Тест дутуу | D биш хоосон утга буцаана. |
 | 26 | removed conditional - comparison true/false | 2 | Тест дутуу | D дүнгийн сонголт өөрчлөгдөнө. |
 | 27 | replaced return value with empty string | 1 | Тест дутуу | F биш хоосон утга буцаана. |
-| 36 | Changed switch default to be first case | 1 | Шалгах шаардлагатай | Switch-ийн default салааны зан төлөвийг дан F дүн болон бүх үсгэн дүнгээр шалгана. |
+| 36 | Changed switch default to be first case | 1 | Тест дутуу | Switch-ийн default салааны зан төлөвийг дан F дүн болон бүх үсгэн дүнгээр шалгана. |
 | 38 | Replaced double addition with subtraction | 1 | Тест дутуу | B дүнгийн 3 оноог нэмэхийн оронд хасна. |
 | 40 | Replaced double addition with subtraction | 1 | Тест дутуу | D дүнгийн 1 оноог нэмэхийн оронд хасна. |
 | 44 | replaced double return with 0.0d | 1 | Тест дутуу | Бодит голчийн оронд 0 буцаана. |
@@ -107,4 +107,28 @@ eof
 ижил төрлийн мутациудыг тоогоор нэгтгэсэн.
 Switch default мутантыг B2 хэмжилтийн дараа
 дахин шинжилж эцсийн ангиллыг тогтооно.
+
+
+## 4. Хэсэг B1 — Assertion сайжруулалт
+
+Starter багцын assertNotNull болон муж шалгасан
+assertTrue assertion-уудыг яг утгын assertEquals
+болгон өөрчилсөн.
+
+| Үзүүлэлт | Starter | B1 |
+|---|---:|---:|
+| Generated | 63 | 63 |
+| Killed | 17 | 45 |
+| Survived | 46 | 18 |
+| Mutation Coverage | 27% | 71% |
+| Test Strength | 27% | 71% |
+
+Зөвхөн assertion сайжруулснаар нэмэлт 28 мутант
+устаж, mutation score 44 нэгж хувиар өссөн.
+Шинэ зааг тест энэ шатанд нэмээгүй.
+
+GPA-ийн switch default мутант B1 дээр устсан тул
+equivalent биш, тестийн assertion сул байсантай холбоотой.
+
+Нотолгоо: [PIT B1](results/pit-B1.txt)
 
